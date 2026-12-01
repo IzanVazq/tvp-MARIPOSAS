@@ -97,16 +97,38 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Bow.cpp" />
+    <ClCompile Include="EventHandler.cpp" />
     <ClCompile Include="game.cpp" />
+    <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="GameState.cpp" />
+    <ClCompile Include="GameStateMachine.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="MainMenuState.cpp" />
+    <ClCompile Include="MobileObject.cpp" />
+    <ClCompile Include="PlayState.cpp" />
     <ClCompile Include="rectangle.cpp" />
+    <ClCompile Include="SceneObject.cpp" />
     <ClCompile Include="texture.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Bow.h" />
+    <ClInclude Include="EventHandler.h" />
     <ClInclude Include="game.h" />
+    <ClInclude Include="GameObject.h" />
+    <ClInclude Include="GameState.h" />
+    <ClInclude Include="GameStateMachine.h" />
+    <ClInclude Include="MainMenuState.h" />
+    <ClInclude Include="MobileObject.h" />
+    <ClInclude Include="PlayState.h" />
     <ClInclude Include="rectangle.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="SceneObject.h" />
     <ClInclude Include="texture.h" />
     <ClInclude Include="vector2D.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="ProyectoSDL.rc" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

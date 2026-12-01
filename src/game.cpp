@@ -6,6 +6,8 @@
 
 #include "texture.h"
 
+#include "MainMenuState.h"
+
 using namespace std;
 
 // Constantes
@@ -68,24 +70,39 @@ Game::~Game()
 void
 Game::render() const
 {
+	SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
 	SDL_RenderClear(renderer);
 
-	// TODO
+	GameStateMachine::render();
 
 	SDL_RenderPresent(renderer);
 }
 
 void
-Game::update(float delta)
+Game::update()
 {
-	// TODO
+	float delta = 1.0f / FRAME_RATE;
+	GameStateMachine::update();
 }
 
 void
 Game::run()
 {
+	pushState(new MainMenuState(this));
+
 	while (!exit) {
-		// TODO: implementar bucle del juego
+
+		Uint64 start = SDL_GetTicks();
+
+		handleEvents();
+		update();
+		render();
+
+		Uint64 elapsed = SDL_GetTicks() - start;
+
+		if (elapsed < FRAME_PERIOD) {
+			SDL_Delay(FRAME_PERIOD - elapsed);
+		}
 	}
 }
 
@@ -98,8 +115,8 @@ Game::handleEvents()
 	while (SDL_PollEvent(&event)) {
 		if (event.type == SDL_EVENT_QUIT)
 			exit = true;
-
-		// TODO
+		
+		GameStateMachine::handleEvent(event);
 	}
 }
 

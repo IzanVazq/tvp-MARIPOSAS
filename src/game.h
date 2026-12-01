@@ -5,8 +5,9 @@
 #include <array>
 #include <istream>
 #include <vector>
+#include "GameStateMachine.h"
+#include "rectangle.h"
 
-// #include "rectangle.h"
 
 // Declaraciones anticipadas
 class Texture;
@@ -14,7 +15,7 @@ class Texture;
 /**
  * Clase principal del juego.
  */
-class Game
+class Game : private GameStateMachine
 {
 public:
 	// Número de actualizaciones por segundo
@@ -32,13 +33,19 @@ public:
 		NUM_TEXTURES
 	};
 
+	using GameStateMachine::pushState;
+	using GameStateMachine::popState;
+	using GameStateMachine::replaceState;
+
 private:
 	SDL_Window* window;
 	SDL_Renderer* renderer;
 	std::array<Texture*, NUM_TEXTURES> textures;
 
+
+
 	void render() const;
-	void update(float delta);
+	void update();
 	void handleEvents();
 
 	bool exit;
@@ -55,7 +62,10 @@ public:
 
 	// Ejecuta el bucle principal del juego
 	void run();
-
+	
+	SDL_Renderer* getRenderer() const {
+		return renderer;
+	}
 	// Comprueba si hay algún objeto colocado en ese rectángulo
 	// bool checkCollision(const Rectangle& rect);
 };
