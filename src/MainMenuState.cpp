@@ -22,10 +22,7 @@ void MainMenuState::render() const
 }
 
 void MainMenuState::handleEvent(const SDL_Event& event) {
-    if (event.type == SDL_EVENT_KEY_DOWN
-        && event.key.key == SDLK_RETURN
-        && !event.key.repeat)
-    {
+    if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_RETURN){
         getGame()->pushState(new PlayState(getGame()));
         return;
     }
