@@ -3,8 +3,9 @@
 #include "rectangle.h"
 #include "game.h"
 #include <SDL3/SDL.h>
+#include <iostream>
 
-balloon::balloon(Texture* textura, int xSpawn, float velocidad, int color)
+balloon::balloon(Texture* textura, int xSpawn, float velocidad, int color, Game* game)
 	: MobileObject(game, Rectangle(Point2D<>(xSpawn, 600.0f), 125.0f, 125.0f), Vector2D<>(0.0f, -velocidad)) {
 	this->color = color,
 	this->textura = textura;
@@ -46,34 +47,37 @@ bool balloon::hit(const Rectangle& obj) {
 	return false;
 }
 
-int 
-balloon::returnData(int indice) const {
-	int result = 0;
-	if (indice == 0) {
-		result = color;
-	}
-	else if(indice == 1){
-		result = exploted;
-	}
-	else if(indice == 2){
-		result = activeFrame;
-	}
-	return result;
+void
+balloon::save(std::ostream& os) const
+{
+	Point2D<> pos = position.getTopLeftCorner();
+
+	os << pos.getX() << ' '
+		<< pos.getY() << ' '
+		<< velocity.getX() << ' '
+		<< velocity.getY() << ' '
+		<< color << ' '
+		<< exploted << ' '
+		<< activeFrame << ' '
+		<< animTime << '\n';
 }
 
-Rectangle&
-returnVector() {
-	return MobileObject::position.
-}
+void balloon::load(std::istream& is)
+{
+	float x, y, velx, vely;
 
-void 
-balloon::load(std::istream& is) {
-	is >> color;
-	is >> exploted;
-	is >> activeFrame;
-	is >> animTime;
-	int x, y;
-	is >> x;
-	is >> y;
-	position = Rectangle(Point2D<>(x, y), position.getWidth(), position.getHeight());
+	is >> x >> y
+		>> velx >> vely
+		>> color
+		>> exploted
+		>> activeFrame
+		>> animTime;
+
+	position = Rectangle(
+		Point2D<>(x, y),
+		position.getWidth(),
+		position.getHeight()
+	);
+
+	velocity = Vector2D<>(velx, vely);
 }

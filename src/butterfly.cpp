@@ -1,6 +1,6 @@
 #include "butterfly.h"
 #include "game.h"
-
+#include <iostream>
 #include <random>
 
 Butterfly::Butterfly(Texture* textura, Game* game,
@@ -84,4 +84,38 @@ bool Butterfly::hit(const Rectangle& rect)
 void Butterfly::die()
 {
     dead = true;
+}
+
+void Butterfly::save(std::ostream& os) const
+{
+    Point2D<> pos = position.getTopLeftCorner();
+
+    os << pos.getX() << ' '
+        << pos.getY() << ' '
+        << velocity.getX() << ' '
+        << velocity.getY() << ' '
+        << dead << ' '
+        << directionTimer << ' '
+        << activeFrame << ' '
+        << animTime << '\n';
+}
+
+void Butterfly::load(std::istream& is)
+{
+    float x, y, velx, vely;
+
+    is >> x >> y
+        >> velx >> vely
+        >> dead
+        >> directionTimer
+        >> activeFrame
+        >> animTime;
+
+    position = Rectangle(
+        Point2D<>(x, y),
+        position.getWidth(),
+        position.getHeight()
+    );
+
+    velocity = Vector2D<>(velx, vely);
 }

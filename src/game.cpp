@@ -199,7 +199,7 @@ Game::update()
 	//Crea globo cada _balloonInverval segundos
 	if (timer > balloonInverval) { 
 		timer = 0.0f;
-		balloon* balloonAux = new balloon(getTexture(BALLOONS), xSpawn(randomGenerator), velocityBalloon(randomGenerator), colorBalloon(randomGenerator));
+		balloon* balloonAux = new balloon(getTexture(BALLOONS), xSpawn(randomGenerator), velocityBalloon(randomGenerator), colorBalloon(randomGenerator), this);
 		balloons.push_back(balloonAux);
 	}
 	//Update de globos y los Destruye los globos y elimina su puntero al salir de la pantalla
@@ -329,31 +329,46 @@ void
 Game::saveGame() const {
 	std::ofstream file("saved.txt");
 
+	if (!file.is_open()) return;
+
 	file << nivel << '\n';
 	file << puntos << '\n';
 
 	bow->save(file);
 
-	for (int i = 0; i < balloons.size(); i++) {
-		for (int j = 0; j < 3; j++) {
-			file << balloons[i]->returnData(j) << ' ';
-		}
-		balloons[i]->returnVector;
-		file << '\n';
-		/*os << exploted << ' ';
-		os << activeFrame << ' ';
-		os << animTime << ' ';*/
+	//Globos
+	file << balloons.size() << '\n';
 
-		/*Point2D<> pos = balloons[i].position.getTopLeftCorner();
-		os << pos.getX() << ' ';
-		os << pos.getY() << ' ';*/
+	for (int i = 0; i < balloons.size(); i++) {
+		balloons[i]->save(file);
+	}
+
+	//Flechas
+	file << arrows.size() << '\n';
+
+	for (int i = 0; i < arrows.size(); i++)
+	{
+		arrows[i]->save(file);
+	}
+
+	//Mariposas
+	file << butterflies.size() << '\n';
+
+	for (int i = 0; i < butterflies.size(); i++)
+	{
+		butterflies[i]->save(file);
 	}
 
 	file.close();
+
 }
 
 void
 Game::loadGame() {
+	std::ifstream file("saved.txt");
+
+	if (!file.is_open()) return;
+
 	for (int i = 0; i < arrows.size(); i++) delete arrows[i];
 	arrows.clear();
 
@@ -363,19 +378,53 @@ Game::loadGame() {
 	for (int i = 0; i < butterflies.size(); i++) delete butterflies[i];
 	butterflies.clear();
 
-	std::ifstream file("saved.txt");
+	file >> nivel;
+	file >> puntos;
 
-	int savedLevel;
-	int savedPoints;
-
-	file >> savedLevel;
-	file >> savedPoints;
-
-	nivel = savedLevel;
-	puntos = savedPoints;
-
-	loadLevel();
 	bow->load(file);
+
+	int num;
+
+	file >> num;
+
+	for (int i = 0; i < num; i++)
+	{
+		balloon* b = new balloon(getTexture(BALLOONS), 0, 0, 0, this);
+
+		b->load(file);
+		balloons.push_back(b);
+	}
+
+	//Flechas
+	file >> num;
+
+	for (int i = 0; i < num; i++)
+	{
+		Arrow* a = new Arrow(
+			getTexture(ARROW),
+			Rectangle(Point2D<>(0, 0), 125, 25),
+			this
+		);
+
+		a->load(file);
+		arrows.push_back(a);
+	}
+
+	//Mariposas
+	file >> num;
+
+	for (int i = 0; i < num; i++)
+	{
+		Butterfly* b = new Butterfly(
+			getTexture(BUTTERFLY),
+			this,
+			Rectangle(Point2D<>(0, 0), 50, 50),
+			Vector2D<>()
+		);
+
+		b->load(file);
+		butterflies.push_back(b);
+	}
 
 	file.close();
 }

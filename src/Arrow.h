@@ -14,4 +14,6 @@ public:
 	~Arrow();
 	void render() const;
 	bool update(float delta);
+	void save(std::ostream& os) const;
+	void load(std::istream& is);
 };

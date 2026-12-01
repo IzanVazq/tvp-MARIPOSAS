@@ -3,6 +3,7 @@
 	#include "rectangle.h"
 	#include <SDL3/SDL.h>
 	#include "game.h"
+	#include <iostream>
 
 	Arrow::Arrow(Texture* textura, Rectangle position, Game* game)
 		: MobileObject(game, position, Vector2D<>(200.0f, 0.0f)) {
@@ -27,4 +28,29 @@
 
 	Arrow::~Arrow() {
 
+	}
+
+	void Arrow::save(std::ostream& os) const
+	{
+		Point2D<> pos = position.getTopLeftCorner();
+
+		os << pos.getX() << ' '
+			<< pos.getY() << ' '
+			<< velocity.getX() << ' '
+			<< velocity.getY() << '\n';
+	}
+
+	void Arrow::load(std::istream& is)
+	{
+		float x, y, velx, vely;
+
+		is >> x >> y >> velx >> vely;
+
+		position = Rectangle(
+			Point2D<>(x, y),
+			position.getWidth(),
+			position.getHeight()
+		);
+
+		velocity = Vector2D<>(velx, vely);
 	}
