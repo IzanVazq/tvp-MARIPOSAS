@@ -13,7 +13,6 @@ using namespace std;
 // Constantes
 constexpr const char* const WINDOW_TITLE = "Bow & Arrow 1.0";
 constexpr const char* IMAGE_ROOT = "../assets/images/";
-constexpr const char* LEVEL_ROOT = "../assets/levels/";
 
 // Estructura para especificar las texturas que hay que
 // cargar y el tamaño de su matriz de frames
@@ -28,6 +27,8 @@ constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	TextureSpec{"bow.png", 1, 2},
 	{"arrow.png"},
 	{"balloons.png", 7, 6},
+	{ "butterfly.png", 4, 10 },
+	{ "rewards.png", 10, 8}
 };
 
 Game::Game()

@@ -13,6 +13,7 @@ private:
 	float animTime = 0.0f;
 	const float frameTime = 0.1f;
 	bool animEnd = false;
+	int reward = 0;
 	Texture* textura;
 
 public:
@@ -20,6 +21,8 @@ public:
 	~Balloon();
 	void render() const override;
 	bool update(float delta) override;
+	void save(std::ostream& os) const override;
+	void load(std::istream& is) override;
 	bool hit(const Rectangle& obj);
 };
 

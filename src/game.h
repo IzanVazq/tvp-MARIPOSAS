@@ -25,12 +25,16 @@ public:
 	// Tamaño real de la ventana
 	static constexpr int WINDOW_WIDTH = 800;
 	static constexpr int WINDOW_HEIGHT = 600;
+	// Ruta de los archivos de nivel
+	static constexpr const char* LEVEL_ROOT = "../assets/levels/";
 
 	enum TextureName
 	{
 		BOW = 0,
 		ARROW,
 		BALLOONS,
+		BUTTERFLY,
+		REWARD,
 		NUM_TEXTURES
 	};
 

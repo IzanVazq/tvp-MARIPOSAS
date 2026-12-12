@@ -1,4 +1,6 @@
 #pragma once
+#include <ostream>
+#include <istream>
 
 class GameState;
 
@@ -11,4 +13,6 @@ public:
     virtual ~GameObject();
     virtual void render() const = 0;
     virtual bool update(float delta) = 0;
+    virtual void save(std::ostream& file) const {}
+    virtual void load(std::istream& file) {}
 };

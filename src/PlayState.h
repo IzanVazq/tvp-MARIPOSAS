@@ -1,6 +1,10 @@
 #pragma once
 #include "GameState.h"
+#include "Bow.h"
 #include "Balloon.h"
+#include "Arrow.h"
+#include "Butterfly.h"
+#include "Reward.h"
 #include "game.h"
 #include <random>
 #include <array>
@@ -19,12 +23,38 @@ private:
     std::uniform_int_distribution<int> colorBalloon;
     std::uniform_real_distribution<float> velocityBalloon;
 
+    int nivel = 1;
+    bool saveloading = false;
+
+    //Puntos
+    int puntos = 0;
+    int balPuntos = 10;
+    int objetivo = 50;
+
+    //Arco
+    Bow* bow;
+
     //Vectores
+    std::vector<Arrow*> arrows; //Flecha
     std::vector<Balloon*> balloons; //Vector de globos
+    std::vector<Butterfly*> butterflies; //Vector Mariposa
+    std::vector<Reward*> rewards; //Vector Recompensas
+
+    //Métodos privados
+    void loadLevel();
+    void createButterflies(int num);
 public:
     PlayState(Game* game);
 
     void render() const override;
     void update() override;
     void handleEvent(const SDL_Event& event) override;
+    void shootArrow(Point2D<> arrowPos);
+    void setReward(Point2D<> rewardPos, int reward);
+    bool checkCollision(const Rectangle& rect);
+    void applyReward(const Reward::Types type);
+    void eraseObjects();
+
+    void saveGame() const; //Guardar Nivel
+    void loadGame(); //Cargar Nivel
 };

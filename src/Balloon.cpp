@@ -8,6 +8,11 @@ Balloon::Balloon(PlayState* state, Texture* textura, int xSpawn, float velocidad
 	: MobileObject(state, Rectangle(Point2D<>(xSpawn, 600.0f), 125.0f, 125.0f), Vector2D<>(0.0f, -velocidad)) {
 	this->color = color,
 	this->textura = textura;
+
+	static std::random_device rd;
+	static std::mt19937 gen(rd());
+	static std::uniform_int_distribution<int> dist(0, 2);
+	this->reward = dist(gen);
 }
 
 
@@ -27,6 +32,10 @@ bool Balloon::update(float delta) { //Mueve el globo y devuelve false si sale de
 		if (activeFrame >= 6) animEnd = true;
 	}
 
+	if (animEnd && reward != 0) {
+		getState()->setReward(position.getTopLeftCorner() + Point2D<>(0, 0), reward);
+		reward = false;
+	}
 	return (position.getTopLeftCorner().getY() > -150 && !animEnd);
 }
 
@@ -44,4 +53,25 @@ bool Balloon::hit(const Rectangle& obj) {
 		return true;
 	}
 	return false;
+}
+
+void Balloon::save(std::ostream& os) const {
+	os << "g" << '\n';
+	os << position.getTopLeftCorner().getX() << '\n';
+	os << position.getTopLeftCorner().getY() << '\n';
+	os << velocity.getX() << '\n';
+	os << velocity.getY() << '\n';
+	os << color << '\n';
+	
+}
+
+void Balloon::load(std::istream& is) {
+	float x, y;
+	is >> x;
+	is >> y;
+	position = Rectangle(Point2D<>(x, y), position.getWidth(), position.getHeight());
+	is >> x;
+	is >> y;
+	velocity = Vector2D<>(x, y);
+	is >> color;
 }

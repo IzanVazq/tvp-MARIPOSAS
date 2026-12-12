@@ -31,7 +31,7 @@ void Bow::handleEvent(const SDL_Event& event) {
 		else if (event.key.key == SDLK_DOWN) dir = 1.0f;
 		else if (event.key.key == SDLK_LEFT && arrowsLeft > 0) charged = true;
 		else if (event.key.key == SDLK_RIGHT && charged) {
-			//game->shootArrow(Rectangle(position.getTopLeftCorner() + Point2D<>(0, 55), 125.0f, 25.0f));
+			getState()->shootArrow(Point2D<>(position.getTopLeftCorner() + Point2D<>(0, 55)));
 			charged = false;
 			arrowsLeft--;
 		}
@@ -42,6 +42,8 @@ void Bow::handleEvent(const SDL_Event& event) {
 }
 
 void Bow::save(std::ostream& os) const {
+	os << "b" << '\n';
+
 	os << arrowsLeft << '\n';
 	os << charged << '\n';
 

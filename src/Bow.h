@@ -20,8 +20,8 @@ public:
 	void render() const override;
 	bool update(float delta) override;
 	void handleEvent(const SDL_Event& event) override;
-	void save(std::ostream& os) const;
-	void load(std::istream& is);
+	void save(std::ostream& os) const override;
+	void load(std::istream& is) override;
 	int getArrowsLeft() const {
 		return arrowsLeft;
 	}
