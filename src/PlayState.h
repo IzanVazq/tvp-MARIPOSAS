@@ -26,6 +26,8 @@ private:
     int nivel = 1;
     bool saveloading = false;
 
+    bool subirNivelPendiente = false;
+
     //Puntos
     int puntos = 0;
     int balPuntos = 10;
@@ -54,6 +56,7 @@ public:
     bool checkCollision(const Rectangle& rect);
     void applyReward(const Reward::Types type);
     void eraseObjects();
+    void limpiarReferencias();
 
     void saveGame() const; //Guardar Nivel
     void loadGame(); //Cargar Nivel

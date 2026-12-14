@@ -54,8 +54,19 @@ Game::Game()
 		}
 	}
 	catch (...) {
-		// TODO: liberar la memoria reservada
-		throw; // relanza la excepción
+
+		for (Texture* texture : textures) {
+			delete texture;
+		}
+
+		textures.fill(nullptr);
+
+		SDL_DestroyRenderer(renderer);
+		SDL_DestroyWindow(window);
+
+		SDL_Quit();
+
+		throw;
 	}
 
 	// Configura que se pueden utilizar capas translúcidas

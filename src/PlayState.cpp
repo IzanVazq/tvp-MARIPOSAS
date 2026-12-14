@@ -5,6 +5,7 @@
 #include <fstream>
 #include <istream>
 #include <ostream>
+#include <algorithm>
 
 using namespace std;
 
@@ -83,16 +84,38 @@ void PlayState::render() const {
 }
 
 void PlayState::update() {
+
     timer += delta;
 
     if (timer > balloonInverval) {
         timer = 0.0f;
-        Balloon* balloonAux = new Balloon(this, getGame()->getTexture(Game::BALLOONS), xSpawn(randomGenerator), velocityBalloon(randomGenerator), colorBalloon(randomGenerator));
+
+        Balloon* balloonAux = new Balloon(
+            this,
+            getGame()->getTexture(Game::BALLOONS),
+            xSpawn(randomGenerator),
+            velocityBalloon(randomGenerator),
+            colorBalloon(randomGenerator)
+        );
+
         balloons.push_back(balloonAux);
         gameObjects.push_back(balloonAux);
     }
 
     GameState::update();
+
+    limpiarReferencias();
+
+    if (subirNivelPendiente) {
+
+        subirNivelPendiente = false;
+
+        nivel++;
+
+        eraseObjects();
+
+        loadLevel();
+    }
 }
 
 void PlayState::handleEvent(const SDL_Event& event) {
@@ -159,10 +182,9 @@ void PlayState::setReward(Point2D<> rewardPos, int reward) {
 }
 
 void PlayState::applyReward(const Reward::Types type) {
+
     if (type == Reward::LEVEL_UP) {
-        nivel++;
-        eraseObjects();
-        loadLevel();
+        subirNivelPendiente = true;
     }
     else if (type == Reward::EXTRA_ARROWS) {
         bow->setArrowsLeft(bow->getArrowsLeft() + 3);
@@ -213,10 +235,7 @@ void PlayState::loadGame() {
 
     while (file >> key) {
         if (key == "b") {
-            bow = new Bow(getGame()->getTexture(Game::BOW), this);
             bow->load(file);
-            gameObjects.push_back(bow);
-            eventHandlers.push_back(bow);
         }
         else if (key == "g") {
             Balloon* balloonAux = new Balloon(this, getGame()->getTexture(Game::BALLOONS), xSpawn(randomGenerator), velocityBalloon(randomGenerator), colorBalloon(randomGenerator));
@@ -263,4 +282,31 @@ void PlayState::eraseObjects() {
     balloons.clear();
     butterflies.clear();
     rewards.clear();
+}
+
+void PlayState::limpiarReferencias() {
+
+    auto existe = [this](auto* objeto) {
+        return std::find(
+            gameObjects.begin(),
+            gameObjects.end(),
+            objeto
+        ) != gameObjects.end();
+        };
+
+    std::erase_if(arrows, [&](Arrow* p) {
+        return !existe(p);
+        });
+
+    std::erase_if(balloons, [&](Balloon* p) {
+        return !existe(p);
+        });
+
+    std::erase_if(butterflies, [&](Butterfly* p) {
+        return !existe(p);
+        });
+
+    std::erase_if(rewards, [&](Reward* p) {
+        return !existe(p);
+        });
 }
