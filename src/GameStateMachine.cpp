@@ -32,3 +32,9 @@ void GameStateMachine::handleEvent(const SDL_Event& event) {
 	if (!gameStates.empty())
 		gameStates.back()->handleEvent(event);
 }
+
+void GameStateMachine::clear() {
+	while (!gameStates.empty()) {
+		popState();
+	}
+}

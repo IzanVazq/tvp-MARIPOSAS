@@ -243,11 +243,24 @@ void PlayState::loadGame() {
 }
 
 void PlayState::eraseObjects() {
-    for (GameObject* object : gameObjects) delete object;
-    gameObjects.clear();
 
-    eventHandlers.clear();
+    auto it = gameObjects.begin();
+
+    while (it != gameObjects.end()) {
+
+        GameObject* object = *it;
+
+        if (object != bow) {
+            delete object;
+            it = gameObjects.erase(it);
+        }
+        else {
+            ++it;
+        }
+    }
+
     arrows.clear();
     balloons.clear();
     butterflies.clear();
+    rewards.clear();
 }

@@ -11,6 +11,7 @@ public:
 	void update();
 	void handleEvent(const SDL_Event& event);
 	~GameStateMachine();
+	void clear();
 private:
 	std::vector<GameState*> gameStates;
 };

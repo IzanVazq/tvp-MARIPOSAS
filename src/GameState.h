@@ -14,7 +14,7 @@ public:
 	virtual void render() const;
 	virtual void update();
 	virtual void handleEvent(const SDL_Event& event);
-	virtual ~GameState() = default;
+	virtual ~GameState();
 	virtual void onEnter() {}
 	Game* getGame() const {
 		return game;

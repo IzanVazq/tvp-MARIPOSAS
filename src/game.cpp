@@ -66,7 +66,19 @@ Game::Game()
 
 Game::~Game()
 {
-	// TODO: liberar la memoria reservada por la clase
+	GameStateMachine::clear();
+
+	// Después destruimos las texturas.
+	for (Texture* texture : textures) {
+		delete texture;
+	}
+
+	textures.fill(nullptr);
+
+	SDL_DestroyRenderer(renderer);
+	SDL_DestroyWindow(window);
+
+	SDL_Quit();
 }
 
 void
