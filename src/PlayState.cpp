@@ -111,6 +111,7 @@ void PlayState::update() {
         subirNivelPendiente = false;
 
         nivel++;
+        puntos = 0;
 
         eraseObjects();
 
