@@ -3,6 +3,9 @@
 
 class MainMenuState : public GameState
 {
+private:
+    bool hoverJugar = false;
+
 public:
     MainMenuState(Game* game);
 
